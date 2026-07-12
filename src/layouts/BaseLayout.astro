@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+const metaDesc = description || '这里是鼐棠。个人主页 / MC 服务器 / 技术博客';
+const metaImage = image || '/uploads/avatar.png';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDesc} />
+    <meta name="keywords" content="Minecraft,我的世界,服务器,鱼鼐棠,yunaitang,YuNaitang,奶糖,鼐棠" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:image" content={new URL(metaImage, 'https://www.yunaitang.top').href} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={new URL(metaImage, 'https://www.yunaitang.top').href} />
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://busuanzi.ibruce.info https://www.googletagmanager.com 'unsafe-inline' 'unsafe-hashes'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳到主要内容</a>
+    <slot />
+  </body>
+</html>

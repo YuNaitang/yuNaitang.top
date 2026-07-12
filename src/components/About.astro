@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const { nickname, avatar, bio } = site;
+---
+
+<section class="section section-dark" id="about">
+  <div class="container">
+    <h2 class="section-title fade-up">关于</h2>
+    <div class="about-wrap fade-up">
+      <div class="about-avatar">
+        <img src={avatar} alt={nickname} loading="lazy" />
+      </div>
+      <div class="about-text">
+        {bio.map(p => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

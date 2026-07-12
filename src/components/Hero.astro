@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+const { nickname, tagline, avatar, serverAddress } = site;
+---
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-title-wrap">
+      <img src={avatar} alt="" class="hero-avatar" width="80" height="80" />
+      <h1 class="hero-title">{nickname}</h1>
+      <p class="hero-subtitle">{tagline}</p>
+    </div>
+    <div class="hero-address">
+      <span class="address-label">服务器地址</span>
+      <code class="address-value" id="server-address">{serverAddress}</code>
+      <button class="copy-btn" id="copy-btn" aria-label="复制地址">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        复制
+      </button>
+    </div>
+  </div>
+  <div class="hero-scroll" id="hero-scroll">
+    <span class="hero-scroll-text">探索更多</span>
+    <svg class="hero-scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px rgba(205, 214, 244, 0.15), var(--shadow);
+  }
+</style>
+
+<script>
+  const addrEl = document.getElementById('server-address');
+  const copyBtn = document.getElementById('copy-btn');
+  const scrollBtn = document.getElementById('hero-scroll');
+
+  if (copyBtn && addrEl) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(addrEl.textContent || '');
+        copyBtn.classList.add('copied');
+        copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"></polyline></svg> 已复制';
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> 复制';
+        }, 2000);
+      } catch (e) {}
+    });
+  }
+
+  scrollBtn?.addEventListener('click', () => {
+    const firstSection = document.querySelector('.section');
+    if (firstSection) firstSection.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>

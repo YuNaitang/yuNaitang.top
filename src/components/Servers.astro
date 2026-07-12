@@ -1,0 +1,49 @@
+---
+import { site } from '../data/site';
+const { mcServer } = site;
+---
+
+<section class="section section-dark" id="servers">
+  <div class="container">
+    <h2 class="section-title fade-up">MC 服务器</h2>
+
+    <div class="server-info fade-up">
+      <div class="server-info-card">
+        <h3>服务器信息</h3>
+        <div class="server-info-row">
+          <span class="server-info-label">名称</span>
+          <span class="server-info-value">{mcServer.name}</span>
+        </div>
+        <div class="server-info-row">
+          <span class="server-info-label">地址</span>
+          <span class="server-info-value">{mcServer.address}</span>
+        </div>
+        <div class="server-info-row">
+          <span class="server-info-label">类型</span>
+          <span class="server-info-value">{mcServer.type}</span>
+        </div>
+        <div class="server-info-row">
+          <span class="server-info-label">版本</span>
+          <span class="server-info-value">{mcServer.version}</span>
+        </div>
+        <div class="server-info-row">
+          <span class="server-info-label">协议</span>
+          <span class="server-info-value">{mcServer.protocol}</span>
+        </div>
+      </div>
+      <div class="server-info-card">
+        <h3>简介</h3>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">
+          {mcServer.description[0]}
+        </p>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-top:12px;">
+          欢迎各位玩家前来探索，与我们一起在方块世界中冒险。
+          游戏内输入 <code class="server-inline-code">{mcServer.commands[0]}</code> 或 <code class="server-inline-code">{mcServer.commands[1]}</code> 可随时查看帮助。
+        </p>
+        <a class="server-link" href={mcServer.website} target="_blank" rel="noopener noreferrer">
+          访问服务器官网
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

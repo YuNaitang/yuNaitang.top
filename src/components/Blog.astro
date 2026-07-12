@@ -1,0 +1,25 @@
+---
+import { blogPosts } from '../data/blog';
+---
+
+<section class="section" id="blog">
+  <div class="container">
+    <h2 class="section-title fade-up">最新博客</h2>
+    <div class="blog-list fade-up">
+      {blogPosts.slice(0, 3).map(post => (
+        <a class="blog-card" href={post.url} target="_blank" rel="noopener noreferrer">
+          <div class="blog-card-top">
+            <time class="blog-card-date" datetime={post.date}>{post.date}</time>
+          </div>
+          <h3 class="blog-card-title">{post.title}</h3>
+          <p class="blog-card-desc">{post.description}</p>
+        </a>
+      ))}
+    </div>
+    <div class="blog-more fade-up">
+      <a href="https://blog.yunaitang.top" target="_blank" rel="noopener noreferrer">
+        查看全部文章 &rarr;
+      </a>
+    </div>
+  </div>
+</section>

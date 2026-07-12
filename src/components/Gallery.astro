@@ -1,0 +1,113 @@
+---
+import { getGalleryImages } from '../data/gallery';
+const galleryImages = await getGalleryImages();
+const REPEAT = 4;
+
+// Row 2 starts from the middle of the image list for visual offset
+const mid = Math.floor(galleryImages.length / 2);
+const row1 = galleryImages;
+const row2 = [...galleryImages.slice(mid), ...galleryImages.slice(0, mid)];
+
+const lightboxData = galleryImages.map(i => ({ src: i.srcWebp, fallback: i.src }));
+---
+
+<section class="section" id="gallery">
+  <div class="container">
+    <h2 class="section-title fade-up">相册</h2>
+    {galleryImages.length > 0 ? (
+      <div class="gallery-belt fade-up">
+        <div class="gallery-belt-row">
+          <div class="gallery-belt-track gallery-belt-track--left" id="gallery-belt-1">
+            {Array.from({ length: REPEAT }).flatMap(() => row1).map((img, i) => (
+              <div class="gallery-belt-item" data-index={i % galleryImages.length}>
+                <picture>
+                  <source srcset={img.thumbWebp} type="image/webp" />
+                  <source srcset={img.thumb} type="image/png" />
+                  <img src={img.thumb} alt={img.title} loading="lazy" />
+                </picture>
+                <div class="gallery-belt-item-title">{img.title}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="gallery-belt-row">
+          <div class="gallery-belt-track gallery-belt-track--right" id="gallery-belt-2">
+            {Array.from({ length: REPEAT }).flatMap(() => row2).map((img, i) => (
+              <div class="gallery-belt-item" data-index={i % galleryImages.length}>
+                <picture>
+                  <source srcset={img.thumbWebp} type="image/webp" />
+                  <source srcset={img.thumb} type="image/png" />
+                  <img src={img.thumb} alt={img.title} loading="lazy" />
+                </picture>
+                <div class="gallery-belt-item-title">{img.title}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <p style="text-align:center;color:var(--text-muted);">&#26242;&#26080;&#29031;&#29255;</p>
+    )}
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightbox-close">&times;</button>
+  <picture>
+    <source id="lightbox-webp" src="" type="image/webp" />
+    <img id="lightbox-img" src="" alt="" />
+  </picture>
+</div>
+
+<script define:vars={{ lightboxData }}>
+  // Lightbox
+  const items = [...document.querySelectorAll('.gallery-belt-item')];
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxWebp = document.getElementById('lightbox-webp');
+
+  let lastFocused: HTMLElement | null = null;
+
+  items.forEach((item) => {
+    item.addEventListener('click', () => {
+      const idx = parseInt(item.dataset.index, 10);
+      if (!isNaN(idx) && lightboxData[idx]) {
+        const data = lightboxData[idx];
+        lightboxImg.src = data.fallback;
+        if (lightboxWebp) lightboxWebp.srcset = data.src;
+        lightbox.classList.add('open');
+        lastFocused = item;
+        setTimeout(() => document.getElementById('lightbox-close')?.focus(), 50);
+      }
+    });
+  });
+
+  document.getElementById('lightbox-close')?.addEventListener('click', () => {
+    closeLightbox();
+  });
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function closeLightbox() {
+    lightbox?.classList.remove('open');
+    // Return focus to the triggering element
+    lastFocused?.focus();
+    lastFocused = null;
+  }
+
+  // Pause animation on hover
+  const belts = ['gallery-belt-1', 'gallery-belt-2'];
+  belts.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('mouseenter', () => el.style.animationPlayState = 'paused');
+    el.addEventListener('mouseleave', () => el.style.animationPlayState = 'running');
+  });
+</script>

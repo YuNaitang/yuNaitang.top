@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.local
+tmp/
+.DS_Store
+*.log
+.claude/settings.json
+.astro/

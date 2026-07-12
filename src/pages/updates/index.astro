@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+import { getUpdates } from '../../data/updates';
+
+const { entries } = await getUpdates();
+---
+
+<BaseLayout title={`动态 — ${site.name}`} description="鱼鼐棠的最新动态">
+  <Navbar logo={site.name} avatar={site.avatar} />
+
+  <main id="main-content" style="padding-top:100px;">
+    <section class="section">
+      <div class="container">
+        <h1 style="font-size:30px;font-weight:700;text-align:center;margin-bottom:48px;letter-spacing:-0.5px;color:var(--text-primary);">动态</h1>
+
+        <div class="updates-list">
+          {entries.length > 0 ? entries.map(entry => (
+            <article class="update-card">
+              <div class="update-card-meta">
+                <time datetime={entry.date}>{entry.date}</time>
+              </div>
+              <h2 class="update-card-title">{entry.title}</h2>
+              <div class="update-card-body">
+                <entry.Content />
+              </div>
+            </article>
+          )) : (
+            <p style="text-align:center;color:var(--text-muted);">还没有动态。</p>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .updates-list {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .update-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.25s;
+  }
+
+  .update-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow);
+  }
+
+  .update-card-meta {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .update-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .update-card-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .update-card-body p {
+    margin-bottom: 8px;
+  }
+
+  .update-card-body p:last-child {
+    margin-bottom: 0;
+  }
+</style>

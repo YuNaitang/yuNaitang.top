@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Updates from '../components/Updates.astro';
+import Blog from '../components/Blog.astro';
+import Projects from '../components/Projects.astro';
+import Gallery from '../components/Gallery.astro';
+import Servers from '../components/Servers.astro';
+import Friends from '../components/Friends.astro';
+import FriendApply from '../components/FriendApply.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="YuNaitang — 鼐棠" description="这里是鼐棠。个人主页 / MC 服务器 / 技术博客">
+  <Navbar logo={site.name} avatar={site.avatar} />
+  <main id="main-content">
+    <Hero />
+    <About />
+    <Updates />
+    <Blog />
+    <Projects />
+    <Gallery />
+    <Servers />
+    <Friends />
+    <FriendApply />
+  </main>
+  <Footer />
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+  </script>
+</BaseLayout>

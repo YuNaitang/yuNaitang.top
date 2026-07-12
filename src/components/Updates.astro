@@ -1,0 +1,33 @@
+---
+import { getUpdates } from '../data/updates';
+
+const { entries, total } = await getUpdates(5);
+---
+
+<section class="section section-dark" id="updates">
+  <div class="container">
+    <h2 class="section-title fade-up">动态</h2>
+    {entries.length > 0 ? (
+      <div class="blog-list fade-up">
+        {entries.map(entry => (
+          <article class="blog-card">
+            <div class="blog-card-top">
+              <time class="blog-card-date" datetime={entry.date}>{entry.date}</time>
+            </div>
+            <h3 class="blog-card-title">{entry.title}</h3>
+            <div class="blog-card-desc">
+              <entry.Content />
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="fade-up" style="text-align:center;color:var(--text-muted);">还没有动态。</p>
+    )}
+    {total > 5 && (
+      <div class="blog-more fade-up">
+        <a href="/updates/">查看全部动态 &rarr;</a>
+      </div>
+    )}
+  </div>
+</section>

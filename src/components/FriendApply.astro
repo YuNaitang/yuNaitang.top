@@ -1,0 +1,203 @@
+---
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+---
+
+<section class="section" id="friend-apply" style="padding-top:0;">
+  <div class="container">
+    <div class="apply-wrap fade-up">
+      <h3 class="apply-title">申请友链</h3>
+      <p class="apply-desc">填写以下信息，我会在看到后尽快回复~</p>
+      <form class="apply-form" id="apply-form">
+        <input type="hidden" name="access_key" value={web3formsKey} />
+        <input type="hidden" name="subject" value="新友链申请" />
+        <input type="hidden" name="from_name" value="YuNaitang 友链申请" />
+
+        <div class="form-group">
+          <label class="form-label" for="af-name">站点名称 *</label>
+          <input class="form-input" type="text" id="af-name" name="site_name" required aria-required="true" placeholder="你的站点叫什么？" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="af-url">站点地址 *</label>
+          <input class="form-input" type="url" id="af-url" name="site_url" required aria-required="true" placeholder="https://" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="af-contact">你的联系方式</label>
+          <input class="form-input" type="text" id="af-contact" name="contact" placeholder="QQ / 邮箱 / 其他，方便我联系你" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="af-note">补充说明</label>
+          <textarea class="form-input form-textarea" id="af-note" name="note" rows="3" placeholder="有什么想说的吗？"></textarea>
+        </div>
+
+        <!-- Honeypot — moved off-screen instead of display:none to catch real bots -->
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+
+        <button type="submit" class="form-btn" id="af-submit">
+          <span id="af-submit-text">提交申请</span>
+          <span id="af-submit-loading" style="display:none;">提交中...</span>
+        </button>
+        <div id="af-result" class="form-result" aria-live="polite" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('apply-form');
+  const submitBtn = document.getElementById('af-submit');
+  const submitText = document.getElementById('af-submit-text');
+  const loadingText = document.getElementById('af-submit-loading');
+  const resultEl = document.getElementById('af-result');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Honeypot check: botcheck must be empty (unchecked)
+    const botcheck = form.querySelector('[name="botcheck"]');
+    if (botcheck && botcheck.checked) {
+      // Silently reject — bot won't read the message
+      return;
+    }
+
+    submitText.style.display = 'none';
+    loadingText.style.display = 'inline';
+    submitBtn.disabled = true;
+    resultEl.textContent = '';
+    resultEl.className = 'form-result';
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      });
+      const json = await res.json();
+
+      if (json.success) {
+        resultEl.textContent = '提交成功！我会尽快处理~';
+        resultEl.classList.add('form-result--success');
+        form.reset();
+      } else {
+        resultEl.textContent = json.message || '提交失败，请重试。';
+        resultEl.classList.add('form-result--error');
+      }
+    } catch {
+      resultEl.textContent = '网络错误，请稍后再试。';
+      resultEl.classList.add('form-result--error');
+    } finally {
+      submitText.style.display = 'inline';
+      loadingText.style.display = 'none';
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .apply-wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  .apply-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+
+  .apply-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-0);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: var(--font);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--accent);
+  }
+
+  .form-input::placeholder {
+    color: var(--overlay-0);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 72px;
+  }
+
+  .form-btn {
+    width: 100%;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--crust);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .form-btn:hover {
+    opacity: 0.85;
+  }
+
+  .form-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .form-result {
+    margin-top: 14px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .form-result--success {
+    color: var(--green);
+  }
+
+  .form-result--error {
+    color: var(--red);
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+  }
+</style>

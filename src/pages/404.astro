@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`页面未找到 — ${site.name}`} description="您访问的页面不存在。">
+  <Navbar logo={site.name} avatar={site.avatar} />
+
+  <main style="padding-top:120px;">
+    <section class="section" style="min-height:50vh;display:flex;align-items:center;">
+      <div class="container" style="text-align:center;">
+        <h1 style="font-size:72px;font-weight:800;color:var(--text-muted);letter-spacing:-3px;">404</h1>
+        <p style="font-size:16px;color:var(--text-secondary);margin:16px 0 32px;">这里什么也没有……</p>
+        <a href="/" style="display:inline-block;padding:10px 24px;border-radius:var(--radius-sm);background:var(--accent);color:var(--crust);font-size:14px;font-weight:600;text-decoration:none;">回到首页</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
